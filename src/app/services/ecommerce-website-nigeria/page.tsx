@@ -60,7 +60,7 @@ export default function EcommerceNigeriaPage() {
       related={[
         { href: "/services/seo-nigeria", label: "SEO in Nigeria" },
         { href: "/services/web-development-nigeria", label: "Web development in Nigeria" },
-        { href: "/case-studies", label: "Case studies" },
+        { href: "/portfolio", label: "Our work" },
       ]}
     />
   );

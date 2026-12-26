@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import CTABanner from "@/components/CTABanner";
 import ButtonLink from "@/components/ui/Button";
 import CheckList from "@/components/ui/CheckList";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHeader from "@/components/ui/PageHeader";
 import WorkImage from "@/components/ui/WorkImage";
-import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
+import { caseStudies, getCaseStudyBySlug, projectColours, shortNames } from "@/data/caseStudies";
 import { siteUrl } from "@/lib/site";
 
 type CaseStudyPageProps = {
@@ -25,11 +27,11 @@ export function generateMetadata({ params }: CaseStudyPageProps): Metadata {
   return {
     title: `${cs.title} Case Study`,
     description: cs.summary,
-    alternates: { canonical: `/case-studies/${cs.slug}` },
+    alternates: { canonical: `/portfolio/${cs.slug}` },
     openGraph: {
       title,
       description: cs.summary,
-      url: `/case-studies/${cs.slug}`,
+      url: `/portfolio/${cs.slug}`,
       type: "article",
     },
   };
@@ -58,7 +60,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     description: cs.summary,
     author: { "@id": `${siteUrl}/#localbusiness` },
     publisher: { "@id": `${siteUrl}/#localbusiness` },
-    url: `${siteUrl}/case-studies/${cs.slug}`,
+    url: `${siteUrl}/portfolio/${cs.slug}`,
   };
 
   const breadcrumbSchema = {
@@ -69,19 +71,20 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Case Studies",
-        item: `${siteUrl}/case-studies`,
+        name: "Our Work",
+        item: `${siteUrl}/portfolio`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: cs.title,
-        item: `${siteUrl}/case-studies/${cs.slug}`,
+        item: `${siteUrl}/portfolio/${cs.slug}`,
       },
     ],
   };
 
-  const message = `Hi MouseTech! I saw your case study (${cs.title}) and I’d like something similar for my business. Can we discuss?`;
+  const next = caseStudies[(caseStudies.indexOf(cs) + 1) % caseStudies.length];
+  const message = `Hi MouseTech! I saw ${cs.title} on your site and I’d like something similar for my business. Can we discuss?`;
 
   const facts = [
     { label: "Industry", value: cs.industry },
@@ -97,14 +100,17 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       <JsonLd data={caseStudySchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <PageHeader title={cs.title} intro={cs.summary} back={{ href: "/case-studies", label: "All case studies" }}>
+      <PageHeader title={cs.title}
+        intro={cs.summary}
+        art={cs.cover ? <WorkImage study={cs} sizes="92vw" priority className="ml-auto w-[88vw] rotate-[-3deg] shadow-[0_30px_60px_-10px_rgba(0,0,0,0.8)]" /> : undefined}
+        back={{ href: "/portfolio", label: "All work" }}>
         {cs.href ? <ButtonLink href={cs.href}>Visit the live site</ButtonLink> : null}
       </PageHeader>
 
       <section className="band">
         <div className="shell">
           {cs.cover ? (
-            <WorkImage study={cs} sizes="(max-width: 1280px) 92vw, 1184px" priority className="mb-14 lg:mb-20" />
+            <WorkImage study={cs} sizes="(max-width: 1280px) 92vw, 1184px" className="mb-20 max-sm:hidden" />
           ) : null}
 
           <div className="grid gap-14 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
@@ -142,7 +148,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
             <aside className="rounded-2xl bg-coal p-7 sm:p-9 lg:self-start">
               <h2 className="text-xl font-extrabold tracking-tight">Project details</h2>
-              <dl className="mt-5 space-y-4">
+              <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-4 lg:block lg:space-y-4">
                 {facts.map((fact) => (
                   <div key={fact.label}>
                     <dt className="font-extrabold">{fact.label}</dt>
@@ -164,6 +170,16 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
         </div>
       </section>
+
+      <Link href={`/portfolio/${next.slug}`} className={`block ${projectColours[next.slug]}`}>
+        <span className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-4 py-12 lg:py-20">
+          <span>
+            <span className="block text-lead font-bold">Next project</span>
+            <span className="giant mt-3 block text-[clamp(3.4rem,13vw,13rem)]">{shortNames[next.slug] ?? next.title}</span>
+          </span>
+          <ArrowRight aria-hidden="true" className="h-14 w-14 lg:h-28 lg:w-28" strokeWidth={2.5} />
+        </span>
+      </Link>
 
       <CTABanner title="Want something similar?" message={message} />
     </>

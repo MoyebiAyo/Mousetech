@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function TermsOfService() {
   return (
     <>
-      <PageHeader title="Terms" intro="Our terms of service. Last updated: April 24, 2026" />
+      <PageHeader quiet title="Terms" intro="Our terms of service. Last updated: April 24, 2026" />
       <div className="band">
         <div className="shell">
           <div className="max-w-[68ch] space-y-10">

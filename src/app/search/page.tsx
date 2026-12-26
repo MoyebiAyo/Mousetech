@@ -113,7 +113,7 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <>
-      <PageHeader title="Search">
+      <PageHeader quiet title="Search">
         <form action="/search" method="get" role="search" className="flex w-full flex-wrap gap-3">
           <input
             type="search"

@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 5.5rem;
     background: theme("colors.black");
     color-scheme: dark;
   }
@@ -35,7 +35,7 @@
   }
 
   .band {
-    @apply py-20 lg:py-36;
+    @apply py-16 lg:py-36;
   }
 
   /* Condensed poster type. font-stretch drives Archivo's width axis. */
@@ -46,6 +46,89 @@
     line-height: 0.82;
     letter-spacing: -0.02em;
     word-spacing: 0.08em;
+  }
+
+  /* Poster titles. Widths come from PosterTitle.tsx, in em. */
+  .poster {
+    white-space: nowrap;
+  }
+
+  .poster-line {
+    display: block;
+    font-size: min(var(--cap), 19svh, calc((100vw - 3.1rem) / var(--w)));
+    line-height: calc(0.69em + 9px);
+  }
+
+  .poster-art,
+  .poster-mouse {
+    position: relative;
+    z-index: 20;
+    margin-top: calc(min(var(--cap), 19svh, (100vw - 3.1rem) / var(--last)) * -0.24);
+    pointer-events: none;
+  }
+
+  .poster-mouse {
+    width: calc(min(76vw, 38svh) * var(--shrink));
+    margin-bottom: -5vw;
+    margin-left: auto;
+    margin-right: -0.75rem;
+  }
+
+  /* On the picture itself, so the mask moves with it. */
+  .poster-mouse img {
+    mask-image: linear-gradient(90deg, transparent 2%, #000 26%);
+  }
+
+  @media (min-width: 640px) {
+    .poster {
+      --size: min(calc(min(100vw, 1560px) * 0.66 / var(--fit)), calc(58svh / var(--rows) / 0.82), 27rem);
+      font-size: var(--size);
+    }
+
+    .poster-row {
+      display: block;
+    }
+
+    .poster-line {
+      display: inline-block;
+      font-size: 1em;
+      line-height: inherit;
+      white-space: pre;
+    }
+
+    .poster-mouse {
+      --size: min(calc(min(100vw, 1560px) * 0.66 / var(--fit)), calc(58svh / var(--rows) / 0.82), 27rem);
+      --mouse: min(46vw, 84svh, 760px);
+      position: absolute;
+      width: var(--mouse);
+      margin: 0;
+      left: calc(100% - var(--mouse) * 0.41 - var(--size) * 0.3);
+      top: calc(100% - var(--size) * 0.82 * var(--below) - var(--mouse) * 0.35);
+    }
+  }
+
+  /* The form brings its own bottom bar on phones. */
+  body:has([data-focus]) [data-dock] {
+    @apply max-lg:hidden;
+  }
+
+  /* Sideways swipe row for phones. */
+  .swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe > * {
+    flex: none;
+    scroll-snap-align: start;
   }
 
   /* The two bars of a heavy condensed naira sign read as a strikethrough. */
@@ -62,8 +145,14 @@
     line-height: 0.88;
     letter-spacing: -0.012em;
     word-spacing: 0.08em;
-    font-size: clamp(2.9rem, 6.2vw, 6.4rem);
+    font-size: clamp(2.5rem, 12.6vw, 3.6rem);
     text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .head {
+      font-size: clamp(2.9rem, 6.2vw, 6.4rem);
+    }
   }
 
   .link {

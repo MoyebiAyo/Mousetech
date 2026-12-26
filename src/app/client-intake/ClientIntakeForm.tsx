@@ -153,12 +153,12 @@ export default function ClientIntakeForm() {
   }
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
-      <div className="shell grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-coal p-5">
+    <section data-focus className="pb-32 sm:py-16 lg:py-20">
+      <div className="shell grid gap-8 lg:grid-cols-[300px_1fr] lg:gap-10 lg:gap-14">
+        <aside className="max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:-mx-5 sm:max-lg:-mx-8 lg:sticky lg:top-28 lg:self-start">
+          <div className="bg-coal px-2 pb-4 pt-3 lg:rounded-2xl lg:p-5">
             <div className="mb-3 flex items-baseline justify-between px-3">
-                <p className="font-extrabold">Progress</p>
+                <p className="font-extrabold"><span className="max-lg:hidden">Progress</span><span className="lg:hidden">{isReview ? "Review" : `Step ${stepIndex + 1} of ${intakeSteps.length}`}</span></p>
                 <p className="text-ash">{progress}% complete</p>
             </div>
             <div className="mb-1 h-2 overflow-hidden rounded-full bg-black">
@@ -215,7 +215,7 @@ export default function ClientIntakeForm() {
           ) : (
             <>
               <div className="mb-8 border-b border-edge pb-6">
-                <p className="mb-2 font-bold text-ash">
+                <p className="mb-2 font-bold text-ash max-lg:hidden">
                   Step {stepIndex + 1} of {intakeSteps.length}
                 </p>
                 <h2 className="mb-3 head">
@@ -252,7 +252,7 @@ export default function ClientIntakeForm() {
             <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700">{serverMessage}</div>
           )}
 
-          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-edge pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-edge bg-black/95 px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:static lg:mt-8 lg:justify-between lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 max-lg:[&>*:last-child]:flex-1">
             <button
               type="button"
               onClick={goBack}
@@ -359,11 +359,11 @@ function FieldControl({
             </select>
           )}
           {field.type === "checkbox-group" && (
-            <div className={`mt-2 grid gap-2 rounded-lg border p-3 sm:grid-cols-2 ${error ? "border-red-300 bg-red-50" : "border-edge bg-coal"}`}>
+            <div className={`mt-2 grid grid-cols-2 gap-2 rounded-lg border p-2 sm:p-3 ${error ? "border-red-300 bg-red-50" : "border-edge bg-coal"}`}>
               {field.options?.map((option) => {
                 const selected = Array.isArray(value) && value.includes(option);
                 return (
-                  <label key={option} className="flex items-center gap-3 rounded-lg bg-black px-3 py-2 text-base font-bold text-bone">
+                  <label key={option} className="flex min-h-[48px] items-center gap-3 rounded-lg bg-black px-3 py-2 text-base font-bold text-bone">
                     <input
                       type="checkbox"
                       checked={selected}

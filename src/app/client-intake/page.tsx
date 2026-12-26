@@ -24,10 +24,11 @@ export default function ClientIntakePage() {
   return (
     <>
       <PageHeader
+        quiet
         title="Client intake"
         intro="Fill this in before your project kickoff so we understand your goals, content, design direction, timeline and budget."
       />
-      <div id="intake-form" className="-scroll-mt-4 lg:-scroll-mt-8">
+      <div id="intake-form" className="scroll-mt-[-1px] lg:-scroll-mt-8">
         <ClientIntakeForm />
       </div>
     </>

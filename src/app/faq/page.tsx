@@ -65,12 +65,12 @@ export default function FAQPage() {
       />
 
       <div className="band">
-        <div className="shell grid gap-12 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
-          <nav aria-label="Question topics" className="lg:sticky lg:top-32 lg:self-start">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 lg:block lg:space-y-3">
+        <div className="shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
+          <nav aria-label="Question topics" className="max-lg:sticky max-lg:top-0 max-lg:z-20 max-lg:-mx-5 max-lg:bg-black max-lg:py-3 sm:max-lg:-mx-8 lg:sticky lg:top-32 lg:self-start">
+            <ul className="swipe px-5 sm:px-8 lg:block lg:space-y-3 lg:px-0">
               {faqCategories.map(({ category }) => (
                 <li key={category}>
-                  <a href={`#${anchor(category)}`} className="link">
+                  <a href={`#${anchor(category)}`} className="link max-lg:inline-flex max-lg:min-h-[46px] max-lg:items-center max-lg:whitespace-nowrap max-lg:rounded-full max-lg:border-2 max-lg:border-edge max-lg:px-5 max-lg:no-underline">
                     {category}
                   </a>
                 </li>

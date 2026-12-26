@@ -9,6 +9,12 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/case-studies", destination: "/portfolio", permanent: true },
+      { source: "/case-studies/:slug", destination: "/portfolio/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

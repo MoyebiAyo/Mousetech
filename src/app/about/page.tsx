@@ -58,14 +58,14 @@ export default function AboutPage() {
 
       <section className="band">
         <div className="shell grid items-center gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <figure>
+          <figure className="max-sm:-mx-5 max-sm:-mt-16 max-sm:[&>figcaption]:px-5">
             <Image
               src="/profile-picture.jpeg"
               alt="Ayodele Moyebi, founder of Mouse Technologies"
               width={816}
               height={1232}
               sizes="(max-width: 1024px) 92vw, 460px"
-              className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+              className="aspect-[4/5] w-full object-cover object-top sm:rounded-2xl"
             />
             <figcaption className="mt-4">
               <span className="block font-extrabold">Ayodele Moyebi</span>
@@ -101,9 +101,9 @@ export default function AboutPage() {
       <section className="band bg-coal">
         <div className="shell">
           <SectionHeader title="Where we've been, and where we're heading" />
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="mt-9 grid gap-y-0 sm:mt-12 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {timeline.map((item) => (
-              <li key={item.year} className="border-t-[6px] border-orange pt-5">
+              <li key={item.year} className="border-l-[6px] border-orange pb-8 pl-5 last:pb-0 sm:border-l-0 sm:border-t-[6px] sm:pb-0 sm:pl-0 sm:pt-5">
                 <p className="text-4xl font-black tracking-tight text-orange">{item.year}</p>
                 <h3 className="mt-3 text-xl font-extrabold tracking-tight">{item.title}</h3>
                 <p className="mt-2 text-ash">{item.body}</p>
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       <CTABanner
-        title="Let's click."
+        title="Let’s click."
         message="Hi Mouse Tech! I'm ready to bring my vision to life. Can we discuss my project?"
       />
     </>

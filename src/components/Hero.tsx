@@ -35,11 +35,11 @@ export default function Hero() {
         />
       </div>
 
-      <div className="pointer-events-none w-full px-5 sm:px-8 lg:px-12 relative mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-8 pt-[73svh] lg:pb-11 lg:pt-0">
+      <div className="pointer-events-none w-full px-5 sm:px-8 lg:px-12 relative mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-28 pt-[69svh] lg:pb-11 lg:pt-0">
         <h1 className="max-w-[27ch] lg:max-w-[16ch] text-[clamp(1.55rem,2.5vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.02em]">
           We build websites, apps and software worth clicking.
         </h1>
-        <div className="pointer-events-auto flex flex-wrap items-center gap-3">
+        <div className="pointer-events-auto flex items-center gap-3 max-sm:w-full max-sm:[&>a]:flex-1 max-sm:[&>a]:whitespace-nowrap max-sm:[&>a]:px-3">
           <ButtonLink href={whatsapp("Hi MouseTech! I'm interested in discussing a software solution for my business.")} >
             Start on WhatsApp
           </ButtonLink>

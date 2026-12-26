@@ -18,6 +18,30 @@ export type CaseStudy = {
   href?: string;
 };
 
+/** Background and text classes for each project, taken from its own site. */
+export const projectColours: Record<string, string> = {
+  eventpass: "bg-[#c8f560] text-black",
+  jpcollins: "bg-[#10283a] text-bone",
+  "philsan-construct": "bg-[#ffcd2e] text-black",
+  zahthic: "bg-[#eef4dc] text-[#0d211c]",
+  "walts-foundation": "bg-[#e29b3d] text-[#16241f]",
+  "mouse-steam-club": "bg-teal text-bone",
+  "ayodele-portfolio": "bg-[#f7cfe0] text-[#1c0b2b]",
+  "dorcas-ayomide-portfolio": "bg-[#a94f2d] text-[#fbf7f0]",
+  "praise-okwuchi-portfolio": "bg-bone text-black",
+};
+
+/** Names short enough for poster type. */
+export const shortNames: Record<string, string> = {
+  "philsan-construct": "Philsan",
+  zahthic: "Zahthic",
+  "walts-foundation": "Walts",
+  "mouse-steam-club": "Mouse STEAM",
+  "ayodele-portfolio": "Ayodele",
+  "dorcas-ayomide-portfolio": "Dorcas",
+  "praise-okwuchi-portfolio": "Praise",
+};
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "eventpass",

@@ -34,7 +34,7 @@ export default function ServiceLanding({
   back = { href: "/services", label: "All services" },
   message,
   action,
-  secondary = { href: "/case-studies", label: "See case studies" },
+  secondary = { href: "/portfolio", label: "See our work" },
   offer,
   packages,
   faqs,

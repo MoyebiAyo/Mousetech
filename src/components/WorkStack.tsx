@@ -1,40 +1,44 @@
 import Link from "next/link";
 import ButtonLink from "@/components/ui/Button";
+import PosterTitle, { posterVars } from "@/components/ui/PosterTitle";
 import WorkImage from "@/components/ui/WorkImage";
-import { caseStudies } from "@/data/caseStudies";
+import ProjectCard from "@/components/ProjectCard";
+import { caseStudies, projectColours, shortNames } from "@/data/caseStudies";
 
-/** Projects on the home page, with sheet colours from their own sites. The rest are on /portfolio. */
-const sheets: Record<string, string> = {
-  eventpass: "bg-[#c8f560] text-black",
-  jpcollins: "bg-[#10283a] text-bone",
-  "philsan-construct": "bg-[#ffcd2e] text-black",
-  zahthic: "bg-[#eef4dc] text-[#0d211c]",
-  "walts-foundation": "bg-[#e29b3d] text-[#16241f]",
-  "mouse-steam-club": "bg-teal text-bone",
-};
-
-const shortNames: Record<string, string> = {
-  "philsan-construct": "Philsan",
-  zahthic: "Zahthic",
-  "walts-foundation": "Walts",
-};
+/** Projects on the home page. The rest are on /portfolio. */
+const featured = ["eventpass", "jpcollins", "philsan-construct", "zahthic", "walts-foundation", "mouse-steam-club"];
+const projects = caseStudies.filter((study) => featured.includes(study.slug));
 
 export default function WorkStack() {
   return (
-    <section id="work" className="pb-24 lg:pb-40">
-      <div className="shell mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
-        <h2 className="giant text-[clamp(5rem,17vw,18rem)]" data-rise>
-          The work
-        </h2>
-        <ButtonLink href="/portfolio" variant="secondary">
+    <section id="work" className="pb-20 lg:pb-40">
+      <div className="shell mb-7 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
+        <div style={posterVars("The work")}>
+          <PosterTitle as="h2" title="The work" />
+        </div>
+        <ButtonLink href="/portfolio" variant="secondary" className="max-lg:hidden">
           See every project
         </ButtonLink>
       </div>
 
-      <div data-stack className="px-3 sm:px-5">
-        {caseStudies.filter((study) => sheets[study.slug]).map((study) => (
+      {/* Phones: swipe through */}
+      <ul className="swipe px-5 lg:hidden">
+        {projects.map((study) => (
+          <li key={study.slug} className="w-[82vw] max-w-[420px]">
+            <ProjectCard study={study} className="h-[min(68svh,560px)]" />
+          </li>
+        ))}
+        <li className="w-[60vw] max-w-[320px]">
+          <Link href="/portfolio" className="flex h-full flex-col justify-end rounded-[28px] bg-orange p-6 text-black">
+            <span className="giant text-[clamp(3rem,17vw,5.4rem)]">See them all</span>
+          </Link>
+        </li>
+      </ul>
+
+      <div data-stack className="hidden px-5 lg:block">
+        {projects.map((study) => (
           <article key={study.slug} className="mb-4 lg:sticky lg:top-[92px] lg:mb-[14svh] lg:h-[calc(100svh-112px)] lg:min-h-[540px]">
-            <div className={`relative grid h-full overflow-hidden rounded-[28px] p-6 sm:p-9 lg:grid-cols-[1fr_1.35fr] lg:gap-10 lg:p-12 ${sheets[study.slug]}`}>
+            <div className={`relative grid h-full overflow-hidden rounded-[28px] p-6 sm:p-9 lg:grid-cols-[1fr_1.35fr] lg:gap-10 lg:p-12 ${projectColours[study.slug]}`}>
               <div className="flex flex-col justify-between gap-8">
                 <h3 className="giant max-w-[7ch] text-[clamp(4rem,9.4vw,10.5rem)]">{shortNames[study.slug] ?? study.title}</h3>
                 <div>
@@ -45,8 +49,8 @@ export default function WorkStack() {
                         Visit site<span className="sr-only">: {study.title}</span>
                       </a>
                     ) : null}
-                    <Link href={`/case-studies/${study.slug}`} className="underline decoration-2 underline-offset-[6px] hover:no-underline">
-                      How we built it<span className="sr-only">: {study.title}</span>
+                    <Link href={`/portfolio/${study.slug}`} className="underline decoration-2 underline-offset-[6px] hover:no-underline">
+                      See the project<span className="sr-only">: {study.title}</span>
                     </Link>
                   </div>
                 </div>

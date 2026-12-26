@@ -27,15 +27,15 @@ export default function LocationsPage() {
       />
       <section className="band">
         <div className="shell">
-          <ul className="grid border-t-2 border-bone sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-5 border-t-2 border-bone sm:gap-x-12 lg:grid-cols-3">
             {locations.map((location) => (
               <li key={location.slug} className="border-b border-edge">
                 <Link
                   href={`/locations/${location.slug}`}
                   aria-label={location.heroTitle}
-                  className="big-row -mx-3 block px-3 py-4"
+                  className="big-row -mx-2 block px-2 py-4"
                 >
-                  <span className="big-title giant text-[clamp(2.8rem,4.6vw,4.8rem)]">{location.city}</span>
+                  <span className="big-title giant text-[clamp(1.25rem,6.3vw,2.8rem)] lg:text-[clamp(2.8rem,4.6vw,4.8rem)]">{location.city}</span>
                 </Link>
               </li>
             ))}

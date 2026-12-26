@@ -37,6 +37,19 @@ export function initMotion(root: HTMLElement) {
           gsap.from(el, { yPercent: 110, duration: 1.1, ease: "expo.out", delay: 0.06 * Number(el.dataset.heroLetter) });
         }
 
+        const lines = new Map<Element, HTMLElement[]>();
+        for (const line of all("[data-line]")) {
+          const title = line.closest(".poster")!;
+          lines.set(title, [...(lines.get(title) ?? []), line]);
+        }
+        for (const [title, group] of Array.from(lines)) {
+          gsap.fromTo(
+            group,
+            { yPercent: 70, clipPath: "inset(0% -5% 100% -5%)" },
+            { yPercent: 0, clipPath: "inset(-20% -5% -20% -5%)", duration: 1, ease: "expo.out", stagger: 0.09, clearProps: "transform,clipPath", scrollTrigger: { trigger: title, start: "top 92%", once: true } },
+          );
+        }
+
         for (const el of all("[data-rise]")) {
           SplitText.create(el, {
             type: "lines",

@@ -1,3 +1,4 @@
+import PosterTitle, { posterVars } from "@/components/ui/PosterTitle";
 import RowList from "@/components/ui/RowList";
 import { coreServices } from "@/data/services";
 
@@ -23,9 +24,9 @@ export default function Services() {
   return (
     <section id="services" className="pb-24 lg:pb-40">
       <div className="shell">
-        <h2 className="giant mb-10 text-[clamp(5rem,17vw,18rem)] lg:mb-14" data-rise>
-          What we do
-        </h2>
+        <div className="mb-8 lg:mb-14" style={posterVars("What we do")}>
+          <PosterTitle as="h2" title="What we do" />
+        </div>
         <RowList rows={rows} />
       </div>
     </section>

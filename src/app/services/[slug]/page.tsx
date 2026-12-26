@@ -92,9 +92,9 @@ export default function ServiceDetailPage({ params }: ServiceDetailPageProps) {
       <section className="band border-t border-edge">
         <div className="shell">
           <SectionHeader title="How we do it" />
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="mt-9 grid gap-y-0 sm:mt-12 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {service.process.map((step, index) => (
-              <li key={step.step} className="border-t-[6px] border-orange pt-5">
+              <li key={step.step} className="border-l-[6px] border-orange pb-8 pl-5 last:pb-0 sm:border-l-0 sm:border-t-[6px] sm:pb-0 sm:pl-0 sm:pt-5">
                 <h3 className="text-xl font-extrabold tracking-tight">
                   {index + 1}. {step.title}
                 </h3>

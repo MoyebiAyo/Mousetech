@@ -24,7 +24,6 @@ const staticRoutes: Array<{
   { path: "/services/website-design-lagos", changeFrequency: "weekly", priority: 0.85 },
   { path: "/pricing", changeFrequency: "weekly", priority: 0.8 },
   { path: "/portfolio", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/case-studies", changeFrequency: "weekly", priority: 0.8 },
   { path: "/locations", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
@@ -61,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const caseStudyEntries: MetadataRoute.Sitemap = caseStudies.map((cs) => ({
-    url: `${siteUrl}/case-studies/${cs.slug}`,
+    url: `${siteUrl}/portfolio/${cs.slug}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,

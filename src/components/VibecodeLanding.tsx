@@ -6,6 +6,7 @@ import PlanTable from "@/components/PlanTable";
 import ButtonLink from "@/components/ui/Button";
 import CheckList from "@/components/ui/CheckList";
 import SectionHeader from "@/components/ui/SectionHeader";
+import PosterTitle, { posterVars } from "@/components/ui/PosterTitle";
 import WorkImage from "@/components/ui/WorkImage";
 import { getCaseStudyBySlug } from "@/data/caseStudies";
 import {
@@ -59,9 +60,11 @@ export default function VibecodeLanding() {
     <>
       <section className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="glow absolute inset-0 -z-10" />
-        <div className="shell grid items-end gap-12 pb-16 pt-32 lg:min-h-[100svh] lg:grid-cols-[1.6fr_1fr] lg:gap-16 lg:pb-20">
+        <div className="shell grid items-end gap-10 pb-16 pt-24 lg:pt-32 lg:min-h-[100svh] lg:grid-cols-[1.6fr_1fr] lg:gap-16 lg:pb-20">
           <div>
-            <h1 className="giant text-[clamp(4.4rem,12vw,13rem)]" data-rise>Vibecode like a pro dev.</h1>
+            <div className="vibecode-title" style={posterVars("Vibecode like a pro dev.")}>
+              <PosterTitle title="Vibecode like a pro dev." />
+            </div>
             <p className="mt-6 max-w-xl text-lead">
               A 5-day hands-on masterclass, live on Google Meet, for aspiring developers who want to build and ship real
               products with AI. No experience required.
@@ -186,8 +189,8 @@ export default function VibecodeLanding() {
                 <WorkImage study={study} sizes="(max-width: 768px) 92vw, 572px" />
                 <h3 className="mt-5 text-2xl font-extrabold tracking-tight">{study.title}</h3>
                 <p className="mt-2 text-ash">{study.summary}</p>
-                <Link href={`/case-studies/${study.slug}`} className="link mt-4 inline-block">
-                  Case study<span className="sr-only">: {study.title}</span>
+                <Link href={`/portfolio/${study.slug}`} className="link mt-4 inline-block">
+                  See the project<span className="sr-only">: {study.title}</span>
                 </Link>
               </li>
             ))}

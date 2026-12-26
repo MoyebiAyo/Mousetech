@@ -1,10 +1,10 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import ButtonLink from "@/components/ui/Button";
+import Poster from "@/components/ui/Poster";
 import { whatsapp } from "@/lib/site";
 
 type CTABannerProps = {
-  title?: ReactNode;
+  title?: string;
   body?: ReactNode;
   message?: string;
   secondary?: { label: string; href: string };
@@ -17,22 +17,13 @@ export default function CTABanner({
   message = "Hi MouseTech! I'd like to discuss a project.",
   secondary = { label: "Fill in the intake form", href: "/client-intake" },
 }: CTABannerProps) {
-  const short = typeof title === "string" && title.length <= 14;
   return (
     <section id="contact" className="on-orange relative isolate overflow-hidden bg-orange text-black">
-      <div aria-hidden="true" data-parallax="0.4" className="pointer-events-none absolute -bottom-[12%] right-[-22%] -z-10 w-[100vw] max-w-[1000px] [mask-image:linear-gradient(90deg,transparent_2%,#000_24%)] sm:right-[-6%] sm:w-[62vw]">
-        <Image src="/mouse-bone.webp" alt="" width={1300} height={1300} sizes="(max-width: 640px) 100vw, 62vw" className="drift h-auto w-full" />
-      </div>
-      <div className="shell flex min-h-[86svh] flex-col justify-between gap-16 py-16 lg:py-20">
-        <h2
-          data-rise
-          className={`giant ${short ? "text-[clamp(7rem,25vw,27rem)]" : "max-w-[13ch] text-[clamp(4.2rem,12.5vw,13.5rem)]"}`}
-        >
-          {title}
-        </h2>
-        <div className="max-w-md pb-[52vw] sm:pb-0">
+      <div className="shell flex flex-col justify-between pb-14 pt-14 sm:gap-16 sm:pb-20 sm:pt-28 lg:min-h-[92svh]">
+        <Poster title={title} as="h2" maxChars={title.length <= 14 ? 8 : 11} mouse="bone" />
+        <div className="relative z-30 max-w-md max-sm:pt-6 sm:max-lg:max-w-sm">
           <p className="text-lead font-medium">{body}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href={whatsapp(message)} variant="black">
               Chat on WhatsApp
             </ButtonLink>
