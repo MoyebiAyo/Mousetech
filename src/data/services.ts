@@ -42,7 +42,7 @@ export interface AdditionalService {
 export const coreServices: CoreService[] = [
   {
     slug: "custom-web-design",
-    title: "Custom Web Design",
+    title: "Custom web design",
     icon: Palette,
     description:
       "Bespoke, conversion-focused design built entirely around your brand.",
@@ -97,7 +97,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "performance-hosting",
-    title: "Performance & Hosting",
+    title: "Performance and hosting",
     icon: Zap,
     description:
       "Global CDN, sub-second load times, and perfect Core Web Vitals scores.",
@@ -135,7 +135,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "seo-management",
-    title: "SEO Management",
+    title: "SEO management",
     icon: Search,
     description: "Technical SEO baked in from day one, plus ongoing optimization.",
     fullDescription:
@@ -168,7 +168,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "ecommerce-payments",
-    title: "E-Commerce & Payments",
+    title: "E-commerce and payments",
     icon: ShoppingCart,
     description:
       "Full e-commerce and payment systems with multiple payment gateways.",
@@ -207,7 +207,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "security-backups",
-    title: "Security & Backups",
+    title: "Security and backups",
     icon: Shield,
     description: "Daily automated backups, malware scanning, and 24/7 monitoring.",
     fullDescription:
@@ -249,7 +249,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "analytics-reporting",
-    title: "Analytics & Reporting",
+    title: "Analytics and reporting",
     icon: BarChart3,
     description:
       "Custom dashboards and actionable growth insights every month.",
@@ -297,32 +297,32 @@ export function getServiceBySlug(slug: string): CoreService | undefined {
 export const additionalServices: AdditionalService[] = [
   {
     icon: Mail,
-    title: "Email Marketing",
+    title: "Email marketing",
     description: "Automated email campaigns and newsletter management",
   },
   {
     icon: MessageSquare,
-    title: "SMS Notifications",
+    title: "SMS notifications",
     description: "Bulk SMS for marketing, alerts, and reminders",
   },
   {
     icon: Users,
-    title: "CRM Systems",
+    title: "CRM systems",
     description: "Customer relationship management and tracking systems",
   },
   {
     icon: Video,
-    title: "Video Integration",
+    title: "Video integration",
     description: "Embed live streams and video content on your website",
   },
   {
     icon: FileText,
-    title: "Content Management",
+    title: "Content management",
     description: "Blog systems, documentation, and content workflows",
   },
   {
     icon: HeadphonesIcon,
-    title: "Priority Support",
+    title: "Priority support",
     description: "Dedicated account manager and 24/7 support",
   },
 ];

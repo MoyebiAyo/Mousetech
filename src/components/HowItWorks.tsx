@@ -1,82 +1,50 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const steps = [
   {
-    number: "1",
-    title: "Discovery Call",
-    description: "We spend 45 minutes learning about your business, your goals, your audience, and your brand. No forms — just a real conversation with a dedicated strategist.",
+    title: "Talk",
+    description: "A 45-minute discovery call on your business, your goals and your audience. A real conversation, not a form.",
   },
   {
-    number: "2",
-    title: "Design & Build",
-    description: "Our designers and developers create a bespoke solution for your needs. You review and approve every stage before we move forward.",
+    title: "Build",
+    description: "We design and develop in stages. You review and approve each one before we move on.",
   },
   {
-    number: "3",
     title: "Launch",
-    description: "We handle deployment, testing, and quality assurance across all devices and platforms. Then we go live — all within your agreed timeframe.",
+    description: "We test on every device, handle deployment and go live within the timeframe we agreed.",
   },
   {
-    number: "4",
-    title: "Ongoing Support",
-    description: "Your subscription covers unlimited updates, security patches, performance tuning, and a dedicated project manager every month.",
+    title: "Improve",
+    description: "Updates, security patches and performance tuning, with one project manager who knows your project.",
   },
 ];
 
+/** Four steps. Moves sideways while you scroll on large screens, stacks on small ones. */
 export default function HowItWorks() {
   return (
-    <section id="how" className="py-28 bg-white">
-      <div className="max-w-[1200px] mx-auto px-[5%]">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-8 mb-20">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-5 h-px" style={{ background: '#000' }} />
-              <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: '#666' }}>How It Works</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold leading-tight" style={{ color: '#000', letterSpacing: '-0.03em' }}>
-              Up and running in four<br />straightforward steps.
-            </h2>
+    // GSAP wraps the pinned section in a spacer, so React needs its own parent node to remove.
+    <div>
+      <section id="how" data-sideways className="on-orange overflow-hidden bg-orange text-black">
+        <div data-track className="flex flex-col lg:motion-safe:h-[100svh] lg:motion-safe:w-max lg:motion-safe:flex-row lg:motion-safe:items-stretch">
+          <div className="flex items-end px-5 pb-6 pt-20 sm:px-8 lg:motion-safe:w-[62vw] lg:motion-safe:px-12 lg:motion-safe:pb-16">
+            <h2 className="giant text-[clamp(4.6rem,15vw,16.5rem)]">Four steps to live</h2>
           </div>
-          <p className="text-base leading-relaxed max-w-md" style={{ color: '#666' }}>
-            We&apos;ve made getting a world-class website as simple as possible. Here&apos;s what happens from day one.
-          </p>
-        </div>
-
-        {/* Steps */}
-        <div className="grid md:grid-cols-4 gap-0 relative">
-          {/* Connecting Line */}
-          <div className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-px" style={{ background: '#eaeaea', zIndex: 0 }} />
-          
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group text-center px-6 relative"
-            >
-              {/* Step Bubble */}
-              <div
-                className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 font-sans text-lg font-semibold relative z-10 transition-all duration-200 group-hover:bg-black group-hover:text-white"
-                style={{
-                  background: "#fff",
-                  border: "1.5px solid #eaeaea",
-                  color: "#000",
-                }}
+          <ol className="flex flex-col lg:motion-safe:flex-row">
+            {steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="relative flex items-end gap-5 overflow-hidden border-t-[3px] border-black px-5 py-8 sm:px-8 lg:motion-safe:w-[58vw] lg:motion-safe:gap-10 lg:motion-safe:border-l-[3px] lg:motion-safe:border-t-0 lg:motion-safe:px-12 lg:motion-safe:pb-16"
               >
-                {step.number}
-              </div>
-              
-              <h3 className="font-sans text-lg font-semibold mb-3" style={{ color: '#000' }}>{step.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: '#666' }}>{step.description}</p>
-            </motion.div>
-          ))}
+                <span data-numeral aria-hidden="true" className="giant text-[38vw] leading-[0.74] lg:motion-reduce:text-[15vw] lg:motion-safe:text-[min(46vw,96svh)]">
+                  {i + 1}
+                </span>
+                <div className="lg:motion-safe:pb-2">
+                  <h3 className="giant text-[clamp(2.8rem,6.4vw,7rem)]">{step.title}</h3>
+                  <p className="mt-3 max-w-[30ch] text-lead font-medium">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

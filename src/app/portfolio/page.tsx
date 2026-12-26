@@ -1,69 +1,27 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Globe } from "lucide-react";
-import Footer from "@/components/Footer";
+import CTABanner from "@/components/CTABanner";
+import PageHeader from "@/components/ui/PageHeader";
+import WorkImage from "@/components/ui/WorkImage";
+import { caseStudies } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
-  title: "Our Portfolio - MouseTech | Web & Mobile Projects",
+  title: "Portfolio: Web and Software Projects",
   description: "Explore our portfolio of successful web development, mobile apps, and custom software projects for businesses across Nigeria.",
   keywords: ["portfolio", "web development projects", "mobile app examples", "software case studies", "MouseTech work"],
 };
 
-const projects = [
-  {
-    title: "Mouse STEAM Club",
-    type: "Custom Software",
-    category: "Education Platform",
-    description: "Interactive STEM education platform for schools with science, technology, engineering, arts, and mathematics resources and activities.",
-    image: "https://steam.mousetech.app",
-    icon: Globe,
-    tags: ["Next.js", "Education", "STEM", "Interactive"],
-    results: "Engaging STEM learning platform",
-    link: "https://steam.mousetech.app",
-    external: true,
-  },
-  {
-    title: "Ayodele Portfolio",
-    type: "Web Development",
-    category: "Web Development",
-    description: "Professional portfolio website showcasing design work and creative projects with modern UI/UX.",
-    image: "https://ayo.mousetech.app",
-    icon: Globe,
-    tags: ["Portfolio", "Design", "Next.js", "Creative"],
-    results: "Professional online presence",
-    link: "https://ayo.mousetech.app",
-    external: true,
-  },
-  {
-    title: "Dorcas Ayomide Portfolio",
-    type: "Web Development",
-    category: "Web Development",
-    description: "Elegant portfolio website for a virtual assistant showcasing services and professional experience.",
-    image: "https://dorcasayomide.vercel.app",
-    icon: Globe,
-    tags: ["Portfolio", "Virtual Assistant", "Next.js", "Professional"],
-    results: "Clean, professional portfolio",
-    link: "https://dorcasayomide.vercel.app",
-    external: true,
-  },
-  {
-    title: "Praise Okwuchi Portfolio",
-    type: "Web Development",
-    category: "Web Development",
-    description: "Modern portfolio website with smooth animations and responsive design for showcasing creative work.",
-    image: "https://praiseokwuchi.vercel.app",
-    icon: Globe,
-    tags: ["Portfolio", "Animations", "Responsive", "Modern"],
-    results: "Engaging user experience",
-    link: "https://praiseokwuchi.vercel.app",
-    external: true,
-  },
-];
+const projectTypes: Record<string, string> = {
+  eventpass: "Custom software",
+  "mouse-steam-club": "Custom software",
+};
 
-const categories = [
-  "All",
-  ...Array.from(new Set(projects.map((project) => project.type))),
-];
+const projects = caseStudies.map((study) => ({
+  study,
+  type: projectTypes[study.slug] ?? "Web development",
+}));
+
+const categories = ["All", ...Array.from(new Set(projects.map((project) => project.type)))];
 
 type PortfolioPageProps = {
   searchParams?: {
@@ -72,160 +30,72 @@ type PortfolioPageProps = {
 };
 
 export default function PortfolioPage({ searchParams }: PortfolioPageProps) {
-  const selectedCategory =
-    searchParams?.category && categories.includes(searchParams.category)
-      ? searchParams.category
-      : "All";
-
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.type === selectedCategory);
+  const requested = searchParams?.category?.toLowerCase();
+  const selected = categories.find((category) => category.toLowerCase() === requested) ?? "All";
+  const visible = projects.filter((project) => selected === "All" || project.type === selected);
 
   return (
-    <main className="min-h-screen" style={{ background: '#000' }}>
-      {/* Hero Section */}
-      <section className="px-[5%] py-20" style={{ background: 'linear-gradient(160deg, #000 0%, #1a2e42 55%, #1a3a5c 100%)' }}>
-        <div className="max-w-[1200px] mx-auto">
-          <div className="mb-4">
-            <Link href="/" className="text-sm text-white/60 hover:text-white transition-colors no-underline">
-              ← Back to Home
-            </Link>
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Our <span style={{ color: '#7ab8f5' }}>Portfolio</span>
-          </h1>
-          <p className="text-lg text-white/70 max-w-[700px] mb-8">
-            Real results for real businesses. Explore our successful projects and see how we&apos;ve helped organizations across Nigeria achieve their digital goals.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHeader
+        title="Our work"
+        intro="Every project here is one we designed and built. Open the live site or read how it came together."
+      />
 
-      {/* Projects Grid */}
-      <section className="px-[5%] py-20">
-        <div className="max-w-[1200px] mx-auto">
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-4 mb-12">
+      <section className="band">
+        <div className="shell">
+          <nav aria-label="Filter projects" className="mb-12 flex flex-wrap gap-3">
             {categories.map((category) => (
               <Link
                 key={category}
-                href={
-                  category === "All"
-                    ? "/portfolio"
-                    : `/portfolio?category=${encodeURIComponent(category)}`
-                }
-                className="px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200"
-                style={{ 
-                  background: category === selectedCategory ? '#0070F3' : 'rgba(255,255,255,0.05)',
-                  color: category === selectedCategory ? '#ffffff' : 'rgba(255,255,255,0.7)',
-                  border: '1px solid rgba(255,255,255,0.1)'
-                }}
+                href={category === "All" ? "/portfolio" : `/portfolio?category=${encodeURIComponent(category)}`}
+                scroll={false}
+                aria-current={category === selected ? "true" : undefined}
+                className={`rounded-full border-2 px-5 py-2.5 font-bold leading-tight transition-colors ${
+                  category === selected ? "border-orange bg-orange text-black" : "border-edge text-bone hover:border-orange"
+                }`}
               >
                 {category}
               </Link>
             ))}
-          </div>
+          </nav>
 
-          {/* Projects */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
-              <div
-                key={index}
-                className="rounded-2xl overflow-hidden border transition-all duration-300 hover:border-white/30 hover:shadow-2xl"
-                style={{ 
-                  borderColor: 'rgba(255,255,255,0.1)',
-                  background: 'linear-gradient(145deg, #1a2e42 0%, #000 100%)'
-                }}
-              >
-                {/* Site Preview */}
-                <div
-                  className="relative h-56 overflow-hidden"
-                  style={{ background: '#fafafa' }}
-                >
-                  {/* Placeholder with gradient and project info */}
-                  <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #fafafa 0%, #eaeaea 100%)' }}>
-                    <div className="text-center">
-                      <project.icon className="w-16 h-16 mx-auto mb-3" style={{ color: '#0070F3' }} />
-                      <p className="text-sm font-semibold" style={{ color: '#333' }}>{project.title}</p>
-                      <p className="text-xs mt-1" style={{ color: '#666' }}>{project.category}</p>
-                    </div>
+          <ul className="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:gap-y-20">
+            {visible.map(({ study, type }, index) => {
+              const wide = index === 0 && visible.length % 2 === 1;
+              return (
+                <li key={study.slug} className={wide ? "md:col-span-2" : undefined}>
+                  <WorkImage
+                    study={study}
+                    sizes={wide ? "(max-width: 1280px) 92vw, 1184px" : "(max-width: 768px) 92vw, 572px"}
+                    priority={index === 0}
+                  />
+                  <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h2 className="giant text-[clamp(2.6rem,5vw,5rem)]">{study.title}</h2>
+                    <p className="font-bold text-ash">{type}</p>
                   </div>
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold" style={{ background: '#0070F3', color: '#ffffff' }}>
-                    {project.category}
+                  <p className="mt-2 max-w-[60ch] text-ash">{study.summary}</p>
+                  <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+                    {study.href ? (
+                      <a href={study.href} target="_blank" rel="noopener noreferrer" className="link">
+                        Visit site<span className="sr-only">: {study.title}</span>
+                      </a>
+                    ) : null}
+                    <Link href={`/case-studies/${study.slug}`} className="link">
+                      Case study<span className="sr-only">: {study.title}</span>
+                    </Link>
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-                    <span className="text-white text-sm font-medium">Click to visit site →</span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
-                  <p className="text-sm text-white/60 mb-4 leading-relaxed">{project.description}</p>
-                  
-                  {/* Results */}
-                  <div className="mb-4 px-4 py-2 rounded-lg" style={{ background: 'rgba(30,95,168,0.2)' }}>
-                    <p className="text-sm font-semibold" style={{ color: '#7ab8f5' }}>
-                      ✓ {project.results}
-                    </p>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 rounded-full text-xs"
-                        style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Link */}
-                  <a
-                    href={project.link}
-                    target={project.external ? "_blank" : undefined}
-                    rel={project.external ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-2 text-sm font-semibold no-underline transition-colors hover:gap-3"
-                    style={{ color: '#7ab8f5' }}
-                  >
-                    {project.external ? "Visit Site" : "View Service"} {project.external ? <ExternalLink className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="mt-20 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to Build Your Project?</h2>
-            <p className="text-white/60 mb-8 max-w-[600px] mx-auto">
-              Let&apos;s create something amazing together. Get a free consultation and see how we can help your business grow.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://wa.me/2348078933943?text=Hi%20MouseTech!%20I%20saw%20your%20portfolio%20and%20I'm%20interested%20in%20discussing%20a%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-white transition-all duration-200 hover:shadow-lg"
-                style={{ background: '#0070F3' }}
-              >
-                Start Your Project <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold transition-all duration-200 border hover:border-white/60 no-underline"
-                style={{ borderColor: 'rgba(255,255,255,0.25)', color: '#ffffff' }}
-              >
-                View Pricing
-              </Link>
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
-      <Footer />
-    </main>
+
+      <CTABanner
+        title="Ready to add yours?"
+        message="Hi MouseTech! I saw your portfolio and I'm interested in discussing a project."
+        secondary={{ label: "See pricing", href: "/pricing" }}
+      />
+    </>
   );
 }

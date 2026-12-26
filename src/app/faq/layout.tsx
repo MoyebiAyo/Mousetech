@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions - MouseTech | Software Solutions",
+  title: "Frequently Asked Questions",
   description: "Find answers to common questions about MouseTech's web development, mobile app development, and custom software services.",
 };
 

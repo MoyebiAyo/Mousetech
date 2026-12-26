@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
+import PageHeader from "@/components/ui/PageHeader";
+import RowList from "@/components/ui/RowList";
+import { buttonClass } from "@/components/ui/Button";
 import { coreServices } from "@/data/services";
 
 type SearchPageProps = {
@@ -84,7 +85,7 @@ const serviceEntries: SearchEntry[] = coreServices.map((service) => ({
 const searchableEntries = [...staticPages, ...serviceEntries];
 
 export const metadata: Metadata = {
-  title: "Search | MouseTech",
+  title: "Search",
   description: "Search MouseTech pages and services.",
   robots: {
     index: false,
@@ -111,96 +112,45 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
         });
 
   return (
-    <main className="min-h-screen bg-white">
-      <section
-        className="relative px-[5%] pt-32 pb-20 overflow-hidden"
-        style={{ background: "#000" }}
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)
-            `,
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(0,112,243,0.15) 0%, transparent 60%)",
-          }}
-        />
-        <div className="relative max-w-[900px] mx-auto">
-          <div className="mb-6">
-            <Link
-              href="/"
-              className="text-sm text-white/60 hover:text-white transition-colors no-underline"
-            >
-              ← Back to Home
-            </Link>
-          </div>
-          <h1
-            className="font-sans text-4xl sm:text-5xl font-bold text-white mb-6"
-            style={{ letterSpacing: "-0.04em" }}
-          >
-            Search <span style={{ color: "#0070F3" }}>MouseTech</span>
-          </h1>
-          <form action="/search" method="get" className="flex gap-3 flex-wrap">
-            <input
-              type="search"
-              name="q"
-              defaultValue={query}
-              placeholder="Search services, pricing, portfolio..."
-              className="flex-1 min-w-[240px] px-4 py-3 rounded-md bg-white text-black border border-white/20"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3 rounded-md font-semibold text-white"
-              style={{ background: "#0070F3" }}
-            >
-              Search
-            </button>
-          </form>
-        </div>
-      </section>
+    <>
+      <PageHeader title="Search">
+        <form action="/search" method="get" role="search" className="flex w-full flex-wrap gap-3">
+          <input
+            type="search"
+            name="q"
+            defaultValue={query}
+            aria-label="Search the site"
+            placeholder="Try “pricing” or “SEO”"
+            className="min-h-[48px] min-w-0 flex-1 basis-60 rounded-full border-2 border-bone/40 bg-black/60 px-6 text-base text-bone placeholder:text-ash"
+          />
+          <button type="submit" className={buttonClass("primary")}>
+            Search
+          </button>
+        </form>
+      </PageHeader>
 
-      <section className="px-[5%] py-16">
-        <div className="max-w-[900px] mx-auto">
-          {normalizedQuery.length === 0 ? (
-            <p className="text-gray-600">Enter a search term to see results.</p>
-          ) : results.length === 0 ? (
-            <p className="text-gray-600">
-              No results found for <strong>&ldquo;{query}&rdquo;</strong>.
-            </p>
-          ) : (
-            <div className="space-y-4">
-              <p className="text-gray-600">
-                Found <strong>{results.length}</strong>{" "}
-                {results.length === 1 ? "result" : "results"} for{" "}
-                <strong>&ldquo;{query}&rdquo;</strong>.
+      <section className="band">
+        <div className="shell">
+          <div className="max-w-4xl" aria-live="polite">
+            {normalizedQuery.length === 0 ? (
+              <p className="text-lead text-ash">Type a word above to find pages and services.</p>
+            ) : results.length === 0 ? (
+              <p className="text-lead text-ash">
+                Nothing matches “{query}”. Try a shorter word, such as “website” or “cost”.
               </p>
-              {results.map((result) => (
-                <Link
-                  key={result.href}
-                  href={result.href}
-                  className="block p-5 rounded-lg border no-underline transition-colors hover:border-[#1e5fa8]"
-                  style={{ borderColor: "#e2e8f0" }}
-                >
-                  <h2 className="text-xl font-semibold mb-2 text-black">
-                    {result.title}
-                  </h2>
-                  <p className="text-gray-600">{result.description}</p>
-                </Link>
-              ))}
-            </div>
-          )}
+            ) : (
+              <>
+                <p className="mb-8 text-lead text-ash">
+                  {results.length} {results.length === 1 ? "result" : "results"} for “{query}”
+                </p>
+                <RowList
+                  rows={results.map((result) => ({ title: result.title, body: result.description, href: result.href }))}
+                />
+              </>
+            )}
+          </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   );
 }

@@ -1,67 +1,46 @@
-"use client";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import ButtonLink from "@/components/ui/Button";
+import { whatsapp } from "@/lib/site";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Calendar } from "lucide-react";
+type CTABannerProps = {
+  title?: ReactNode;
+  body?: ReactNode;
+  message?: string;
+  secondary?: { label: string; href: string };
+};
 
-export default function CTABanner() {
+/** Closing poster on every page. */
+export default function CTABanner({
+  title = "Let’s click.",
+  body = "Send a message and we'll recommend an approach, a timeline and a price. The first consultation is free.",
+  message = "Hi MouseTech! I'd like to discuss a project.",
+  secondary = { label: "Fill in the intake form", href: "/client-intake" },
+}: CTABannerProps) {
+  const short = typeof title === "string" && title.length <= 14;
   return (
-    <section id="contact" className="py-28 relative overflow-hidden" style={{ background: '#000' }}>
-      {/* Background Grid Pattern */}
-      <div className="absolute inset-0" style={{ 
-        backgroundImage: `
-          linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)
-        `,
-        backgroundSize: '48px 48px'
-      }} />
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 80% at 50% 100%, rgba(0,112,243,0.15), transparent)' }} />
-      
-      <div className="max-w-[700px] mx-auto px-[5%] text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+    <section id="contact" className="on-orange relative isolate overflow-hidden bg-orange text-black">
+      <div aria-hidden="true" data-parallax="0.4" className="pointer-events-none absolute -bottom-[12%] right-[-22%] -z-10 w-[100vw] max-w-[1000px] [mask-image:linear-gradient(90deg,transparent_2%,#000_24%)] sm:right-[-6%] sm:w-[62vw]">
+        <Image src="/mouse-bone.webp" alt="" width={1300} height={1300} sizes="(max-width: 640px) 100vw, 62vw" className="drift h-auto w-full" />
+      </div>
+      <div className="shell flex min-h-[86svh] flex-col justify-between gap-16 py-16 lg:py-20">
+        <h2
+          data-rise
+          className={`giant ${short ? "text-[clamp(7rem,25vw,27rem)]" : "max-w-[13ch] text-[clamp(4.2rem,12.5vw,13.5rem)]"}`}
         >
-          {/* Tag */}
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-5 h-px" style={{ background: '#fff' }} />
-            <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: '#999' }}>Start Today</span>
-            <div className="w-5 h-px" style={{ background: '#fff' }} />
+          {title}
+        </h2>
+        <div className="max-w-md pb-[52vw] sm:pb-0">
+          <p className="text-lead font-medium">{body}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ButtonLink href={whatsapp(message)} variant="black">
+              Chat on WhatsApp
+            </ButtonLink>
+            <ButtonLink href={secondary.href} variant="outline-black">
+              {secondary.label}
+            </ButtonLink>
           </div>
-
-          {/* Headline */}
-          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-tight text-white mb-6" style={{ letterSpacing: '-0.03em' }}>
-            Your best website is<br />
-            <span style={{ color: '#0070F3' }}>one conversation away.</span>
-          </h2>
-
-          {/* Subtext */}
-          <p className="text-lg leading-relaxed mb-10" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            Start with a free consultation. See your new site design within 7 days. Pay nothing until you love it — guaranteed.
-          </p>
-
-          {/* Buttons */}
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a 
-              href="https://wa.me/2348078933943" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-medium rounded-md transition-all duration-200"
-            >
-              Start Free Consultation
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a 
-              href="mailto:hello@mousetech.app" 
-              className="inline-flex items-center gap-2 px-8 py-4 text-white font-medium rounded-md border transition-all duration-200"
-              style={{ borderColor: 'rgba(255,255,255,0.3)' }}
-            >
-              <Calendar className="w-4 h-4" />
-              Schedule a Call
-            </a>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

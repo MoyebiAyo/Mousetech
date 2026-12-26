@@ -1,89 +1,51 @@
-"use client";
-
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "outline";
-type ButtonSize = "sm" | "md" | "lg";
+type ButtonVariant = "primary" | "secondary" | "black" | "outline-black";
 
-type SharedProps = {
+const base =
+  "inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full px-7 py-3 text-center text-base font-bold leading-tight no-underline transition-colors duration-200 will-change-transform disabled:cursor-not-allowed disabled:opacity-40";
+
+const variants: Record<ButtonVariant, string> = {
+  primary: "bg-orange text-black hover:bg-bone",
+  secondary: "border-2 border-bone/40 text-bone hover:border-bone hover:bg-bone hover:text-black",
+  black: "bg-black text-bone hover:bg-bone hover:text-black",
+  "outline-black": "border-2 border-black text-black hover:bg-black hover:text-bone",
+};
+
+export function buttonClass(variant: ButtonVariant = "primary", className = "") {
+  return `${base} ${variants[variant]} ${className}`;
+}
+
+type ButtonLinkProps = {
+  href: string;
   variant?: ButtonVariant;
-  size?: ButtonSize;
   className?: string;
   children: ReactNode;
 };
 
-type AnchorProps = SharedProps &
-  Omit<ComponentProps<"a">, "className" | "children"> & {
-    href: string;
-  };
+/** Link styled as a button. Leaves the site in a new tab for external links. */
+export default function ButtonLink({ href, variant, className, children }: ButtonLinkProps) {
+  const classes = buttonClass(variant, className);
 
-type ButtonProps = SharedProps &
-  Omit<ComponentProps<"button">, "className" | "children">;
-
-export type UiButtonProps = AnchorProps | ButtonProps;
-
-function classesFor(variant: ButtonVariant, size: ButtonSize) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors transition-transform duration-200 focus-visible:outline-none";
-
-  const sizeClass =
-    size === "sm"
-      ? "px-4 py-2 text-sm"
-      : size === "lg"
-        ? "px-8 py-4 text-base"
-        : "px-6 py-3 text-sm";
-
-  const variantClass =
-    variant === "primary"
-      ? "bg-black text-white hover:bg-gray-900"
-      : variant === "secondary"
-        ? "bg-white text-black border border-[var(--gray-200)] hover:border-black"
-        : variant === "outline"
-          ? "bg-transparent text-black border border-[var(--gray-200)] hover:border-black"
-          : "bg-transparent text-white border border-white/30 hover:border-white/70";
-
-  return `${base} ${sizeClass} ${variantClass}`;
-}
-
-export default function Button(props: UiButtonProps) {
-  const { variant = "primary", size = "md", className, children, ...rest } =
-    props as any;
-
-  const classes = [classesFor(variant, size), className ?? ""].join(" ");
-
-  // Anchor behavior
-  if ("href" in props) {
-    const href = props.href;
-    const isExternal = /^https?:\/\//i.test(href);
-    const isHash = href.startsWith("#") || href.includes("/#");
-
-    if (!isExternal && !isHash) {
-      return (
-        <Link href={href} className={classes} {...(rest as any)}>
-          {children}
-        </Link>
-      );
-    }
-
+  if (href.startsWith("/")) {
     return (
-      <a
-        href={href}
-        className={classes}
-        target={isExternal ? "_blank" : props.target}
-        rel={isExternal ? "noopener noreferrer" : props.rel}
-        {...(rest as any)}
-      >
+      <Link href={href} className={classes} data-magnetic>
         {children}
-      </a>
+      </Link>
     );
   }
 
-  // Button behavior
+  const isExternal = /^https?:\/\//i.test(href);
   return (
-    <button className={classes} {...(rest as any)}>
+    <a
+      href={href}
+      className={classes}
+      data-magnetic
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+    >
       {children}
-    </button>
+    </a>
   );
 }
-

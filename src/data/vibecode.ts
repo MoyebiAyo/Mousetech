@@ -45,6 +45,11 @@ export function isRegularWindowActive(now: Date = new Date()) {
   return now >= vibecodeSchedule.regularStart && now <= vibecodeSchedule.regularEnd;
 }
 
+/** True until the last day of registration. Payment details are hidden after this. */
+export function isRegistrationOpen(now: Date = new Date()) {
+  return now <= vibecodeSchedule.regularEnd;
+}
+
 export function getActivePricing(now: Date = new Date()) {
   if (isEarlyBirdActive(now)) {
     return {

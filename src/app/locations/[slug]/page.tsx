@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import NavBar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import ServiceLanding from "@/components/ServiceLanding";
+import JsonLd from "@/components/ui/JsonLd";
+import RowList from "@/components/ui/RowList";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { coreServices } from "@/data/services";
 import { getLocationBySlug, locations } from "@/data/locations";
+import { siteUrl } from "@/lib/site";
 
 type LocationPageProps = {
   params: { slug: string };
@@ -17,11 +18,11 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: LocationPageProps): Metadata {
   const location = getLocationBySlug(params.slug);
-  if (!location) return { title: "Location Not Found | MouseTech", robots: { index: false, follow: false } };
+  if (!location) return { title: "Location Not Found", robots: { index: false, follow: false } };
 
   const title = `${location.heroTitle} | MouseTech`;
   return {
-    title,
+    title: location.heroTitle,
     description: location.heroSubtitle,
     keywords: location.keywords,
     alternates: { canonical: `/locations/${location.slug}` },
@@ -37,12 +38,6 @@ export function generateMetadata({ params }: LocationPageProps): Metadata {
 export default function LocationPage({ params }: LocationPageProps) {
   const location = getLocationBySlug(params.slug);
   if (!location) notFound();
-
-  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const siteUrl =
-    configuredSiteUrl && /^https?:\/\//i.test(configuredSiteUrl)
-      ? configuredSiteUrl.replace(/\/$/, "")
-      : "https://mousetech.app";
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -117,216 +112,47 @@ export default function LocationPage({ params }: LocationPageProps) {
     },
   ];
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
-  const whatsappMessage = encodeURIComponent(
-    `Hi MouseTech! I’m looking for web development in ${location.city}. I’d like the ₦50,000 promo or a recommendation based on my needs. Can we discuss?`
-  );
-
   return (
-    <main className="min-h-screen bg-white">
-      <Script
-        id={`schema-localbusiness-${location.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-      <Script
-        id={`schema-service-${location.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <Script
-        id={`schema-breadcrumb-${location.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        id={`schema-faq-${location.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+    <>
+      <JsonLd data={localBusinessSchema} />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
-      <NavBar
-        variant="auto"
-        lightLinks={[
-          { label: "How It Works", href: "/#how" },
-          { label: "Services", href: "/services" },
-          { label: "Pricing", href: "/pricing" },
-          { label: "Locations", href: "/locations", active: true },
-        ]}
-      />
-
-      <section
-        className="relative pt-32 pb-20 md:py-32 overflow-hidden"
-        style={{ background: "#000" }}
+      <ServiceLanding
+        title={location.heroTitle}
+        intro={location.heroSubtitle}
+        back={{ href: "/locations", label: "All locations" }}
+        message={`Hi MouseTech! I’m looking for web development in ${location.city}. I’d like a recommendation based on my needs. Can we discuss?`}
+        action="Get a free quote"
+        offer={{
+          title: `What we build in ${location.city}`,
+          intro: `We help businesses in ${location.city} launch websites and software that turn visitors into customers.`,
+          items: [
+            { title: "Websites that convert", body: "Landing pages and business sites designed for clarity and leads." },
+            { title: "E-commerce and payments", body: "Sell online with secure payment and a smooth checkout." },
+            { title: "SEO foundations", body: "Technical SEO, metadata, schema and performance best practices." },
+            { title: "Ongoing support", body: "Updates, fixes and improvements when you need them." },
+          ],
+        }}
+        faqs={{ title: `Working with us in ${location.city}`, items: faqs }}
+        closing={{
+          title: `Ready to build in ${location.city}?`,
+          body: "Share what you need and we'll recommend the best approach, timeline and pricing.",
+        }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)
-            `,
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(0,112,243,0.15) 0%, transparent 60%)",
-          }}
-        />
-
-        <div className="relative max-w-[1100px] mx-auto px-[5%]">
-          <div className="mb-6">
-            <Link
-              href="/locations"
-              className="text-sm text-white/60 hover:text-white transition-colors no-underline focus-visible:outline-none"
-            >
-              ← Back to Locations
-            </Link>
+        <section className="band bg-coal">
+          <div className="shell space-y-10 lg:space-y-14">
+            <SectionHeader title="Popular services" />
+            <RowList
+              rows={coreServices.slice(0, 5).map((service) => ({
+                title: service.title,
+                body: service.description,
+                href: `/services/${service.slug}`,
+              }))}
+            />
           </div>
-
-          <h1
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6"
-            style={{ letterSpacing: "-0.04em" }}
-          >
-            {location.heroTitle}
-          </h1>
-          <p
-            className="text-xl leading-relaxed max-w-2xl"
-            style={{ color: "rgba(255,255,255,0.65)" }}
-          >
-            {location.heroSubtitle}
-          </p>
-
-          <div className="flex flex-wrap gap-4 mt-10">
-            <a
-              href={`https://wa.me/2348078933943?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hero-primary"
-            >
-              Get a free quote
-            </a>
-            <Link href="/case-studies" className="btn-hero-ghost no-underline">
-              See case studies
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="max-w-[1100px] mx-auto px-[5%]">
-          <div className="grid lg:grid-cols-3 gap-10 items-start">
-            <div className="lg:col-span-2">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: "#000", letterSpacing: "-0.02em" }}>
-                What we build in {location.city}
-              </h2>
-              <p className="text-base leading-relaxed mb-8" style={{ color: "#666" }}>
-                We help businesses in {location.city} launch high-performing websites and software that convert visitors into customers. We focus on speed, SEO foundations, and a clean user experience.
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  { t: "Websites that convert", d: "Landing pages and business sites designed for clarity and leads." },
-                  { t: "E-commerce & payments", d: "Sell online with secure payment and a smooth checkout experience." },
-                  { t: "SEO foundations", d: "Technical SEO, metadata, schema, and performance best practices." },
-                  { t: "Ongoing support", d: "Updates, fixes, and improvements when you need them." },
-                ].map((item) => (
-                  <div key={item.t} className="p-6 rounded-2xl border" style={{ borderColor: "#e2e8f0", background: "#ffffff" }}>
-                    <div className="text-lg font-bold mb-2" style={{ color: "#000" }}>
-                      {item.t}
-                    </div>
-                    <p className="text-sm leading-relaxed" style={{ color: "#666" }}>
-                      {item.d}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <aside className="p-8 rounded-2xl border sticky top-24" style={{ borderColor: "#e2e8f0", background: "#fafafa" }}>
-              <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: "#0070F3" }}>
-                Popular services
-              </div>
-              <div className="space-y-3">
-                {coreServices.slice(0, 5).map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/services/${service.slug}`}
-                    className="block p-3 rounded-lg border no-underline hover:border-[#1e5fa8] focus-visible:outline-none"
-                    style={{ borderColor: "#e2e8f0", background: "#ffffff", color: "#000" }}
-                  >
-                    <div className="font-semibold">{service.title}</div>
-                    <div className="text-xs mt-1" style={{ color: "#666" }}>
-                      {service.description}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20" style={{ background: "#fafafa" }}>
-        <div className="max-w-[1100px] mx-auto px-[5%]">
-          <h2
-            className="text-2xl md:text-3xl font-bold mb-6"
-            style={{ color: "#000", letterSpacing: "-0.02em" }}
-          >
-            FAQs about working with MouseTech in {location.city}
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {faqs.map((f) => (
-              <div
-                key={f.q}
-                className="p-6 rounded-2xl border"
-                style={{ borderColor: "#e2e8f0", background: "#ffffff" }}
-              >
-                <div className="font-semibold mb-2" style={{ color: "#000" }}>
-                  {f.q}
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: "#666" }}>
-                  {f.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20" style={{ background: "#000" }}>
-        <div className="max-w-[900px] mx-auto px-[5%] text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-6" style={{ letterSpacing: "-0.03em" }}>
-            Ready to build in {location.city}?
-          </h2>
-          <p className="text-lg mb-10" style={{ color: "rgba(255,255,255,0.6)" }}>
-            Share what you need and we’ll recommend the best approach, timeline, and pricing.
-          </p>
-          <a
-            href={`https://wa.me/2348078933943?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold bg-white text-black no-underline focus-visible:outline-none"
-          >
-            Chat on WhatsApp
-          </a>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+        </section>
+      </ServiceLanding>
+    </>
   );
 }
-

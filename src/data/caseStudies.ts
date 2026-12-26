@@ -13,12 +13,15 @@ export type CaseStudy = {
   metrics?: Array<{ label: string; value: string }>;
   testimonial?: { quote: string; name: string; role: string };
   screenshots?: Array<{ src: string; alt: string }>;
+  /** Home page screenshot in /public, 8:5. */
+  cover?: string;
   href?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "eventpass",
+    cover: "/work/eventpass.webp",
     title: "EventPass",
     clientType: "Product",
     industry: "Events / ticketing",
@@ -71,6 +74,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ayodele-portfolio",
+    cover: "/work/ayodele-portfolio.webp",
     title: "Ayodele Portfolio",
     clientType: "Personal brand",
     industry: "Creative / Portfolio",
@@ -97,6 +101,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "dorcas-ayomide-portfolio",
+    cover: "/work/dorcas-ayomide-portfolio.webp",
     title: "Dorcas Ayomide Portfolio",
     clientType: "Professional services",
     industry: "Virtual Assistance",
@@ -124,6 +129,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "praise-okwuchi-portfolio",
+    cover: "/work/praise-okwuchi-portfolio.webp",
     title: "Praise Okwuchi Portfolio",
     clientType: "Personal brand",
     industry: "Creative / Portfolio",

@@ -2,14 +2,12 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   Check,
   CheckCircle2,
-  ClipboardList,
   Loader2,
-  Send,
 } from "lucide-react";
+import { buttonClass } from "@/components/ui/Button";
+import { whatsapp } from "@/lib/site";
 import { intakeSteps, validateIntakePayload, type IntakeField, type IntakePayload } from "@/lib/clientIntake";
 
 const initialPayload = intakeSteps.reduce<IntakePayload>((payload, step) => {
@@ -126,21 +124,21 @@ export default function ClientIntakeForm() {
   if (submitState === "success") {
     return (
       <section className="px-[5%] py-12 sm:py-16">
-        <div className="mx-auto max-w-[860px] rounded-lg border border-[#eaeaea] bg-white p-8 sm:p-12 text-center shadow-[0_16px_48px_rgba(0,0,0,0.06)]">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-lg bg-black text-white">
+        <div className="mx-auto max-w-[860px] rounded-2xl bg-coal p-8 text-center sm:p-12">
+          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-orange text-black">
             <CheckCircle2 className="h-7 w-7" />
           </div>
-          <h1 className="mb-4 text-3xl font-bold text-black sm:text-4xl" style={{ letterSpacing: "-0.03em" }}>
+          <h2 className="mb-4 head">
             Intake submitted
-          </h1>
-          <p className="mx-auto max-w-[620px] text-base leading-7 text-gray-600">
+          </h2>
+          <p className="mx-auto max-w-[620px] text-base leading-7 text-ash">
             {serverMessage} A MouseTech project lead will review your goals, content needs, timeline, and budget before reaching out.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="https://wa.me/2348078933943" target="_blank" rel="noopener noreferrer" className="btn-solid">
+            <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>
               Message on WhatsApp
             </a>
-            <a href="/" className="btn-outline">
+            <a href="/" className={buttonClass("secondary")}>
               Back to homepage
             </a>
           </div>
@@ -150,23 +148,18 @@ export default function ClientIntakeForm() {
   }
 
   return (
-    <section className="px-[5%] py-10 sm:py-14">
-      <div className="mx-auto grid max-w-[1180px] gap-8 lg:grid-cols-[300px_1fr]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-lg border border-[#eaeaea] bg-white p-5">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-black text-white">
-                <ClipboardList className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">Progress</p>
-                <p className="text-sm font-semibold text-black">{progress}% complete</p>
-              </div>
+    <section className="py-12 sm:py-16 lg:py-20">
+      <div className="shell grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="rounded-2xl bg-coal p-5">
+            <div className="mb-3 flex items-baseline justify-between px-3">
+                <p className="font-extrabold">Progress</p>
+                <p className="text-ash">{progress}% complete</p>
             </div>
-            <div className="mb-5 h-2 overflow-hidden rounded-full bg-[#f0f0f0]">
-              <div className="h-full rounded-full bg-black transition-all duration-300" style={{ width: `${progress}%` }} />
+            <div className="mb-1 h-2 overflow-hidden rounded-full bg-black">
+              <div className="h-full rounded-full bg-orange transition-all duration-300" style={{ width: `${progress}%` }} />
             </div>
-            <div className="space-y-1">
+            <div className="hidden space-y-1 lg:block">
               {intakeSteps.map((step, index) => {
                 const active = index === stepIndex;
                 const done = completedSteps[index] && index < stepIndex;
@@ -175,18 +168,18 @@ export default function ClientIntakeForm() {
                     key={step.id}
                     type="button"
                     onClick={() => setStepIndex(index)}
-                    className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors ${
-                      active ? "bg-black text-white" : "text-gray-700 hover:bg-[#fafafa]"
+                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
+                      active ? "bg-orange text-black" : "text-bone hover:bg-coal"
                     }`}
                   >
                     <span
-                      className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${
-                        active ? "border-white/20 bg-white text-black" : done ? "border-black bg-black text-white" : "border-[#eaeaea] bg-white text-gray-500"
+                      className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg border text-xs font-semibold ${
+                        active ? "border-black bg-black text-bone" : done ? "border-orange bg-orange text-black" : "border-edge bg-black text-ash"
                       }`}
                     >
                       {done ? <Check className="h-3.5 w-3.5" /> : index + 1}
                     </span>
-                    <span className="text-sm font-medium">{step.title}</span>
+                    <span className="text-base font-bold">{step.title}</span>
                   </button>
                 );
               })}
@@ -195,30 +188,32 @@ export default function ClientIntakeForm() {
                 onClick={() => {
                   if (validateCurrentStep()) setStepIndex(intakeSteps.length);
                 }}
-                className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors ${
-                  isReview ? "bg-black text-white" : "text-gray-700 hover:bg-[#fafafa]"
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
+                  isReview ? "bg-orange text-black" : "text-bone hover:bg-coal"
                 }`}
               >
-                <span className={`flex h-6 w-6 items-center justify-center rounded-md border text-xs font-semibold ${isReview ? "border-white/20 bg-white text-black" : "border-[#eaeaea] bg-white text-gray-500"}`}>
+                <span className={`flex h-6 w-6 items-center justify-center rounded-lg border text-xs font-semibold ${isReview ? "border-black bg-black text-bone" : "border-edge bg-black text-ash"}`}>
                   <Check className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-sm font-medium">Review & submit</span>
+                <span className="text-base font-bold">Review & submit</span>
               </button>
             </div>
           </div>
         </aside>
 
-        <div className="rounded-lg border border-[#eaeaea] bg-white p-5 shadow-[0_16px_48px_rgba(0,0,0,0.04)] sm:p-8">
+        <div className="min-w-0">
           {isReview ? (
             <ReviewStep payload={payload} onEdit={(index) => setStepIndex(index)} />
           ) : (
             <>
-              <div className="mb-8 border-b border-[#eaeaea] pb-6">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">{activeStep.eyebrow}</p>
-                <h2 className="mb-3 text-2xl font-bold text-black sm:text-3xl" style={{ letterSpacing: "-0.03em" }}>
+              <div className="mb-8 border-b border-edge pb-6">
+                <p className="mb-2 font-bold text-ash">
+                  Step {stepIndex + 1} of {intakeSteps.length}
+                </p>
+                <h2 className="mb-3 head">
                   {activeStep.title}
                 </h2>
-                <p className="max-w-[680px] text-base leading-7 text-gray-600">{activeStep.description}</p>
+                <p className="max-w-[680px] text-base leading-7 text-ash">{activeStep.description}</p>
               </div>
               <div className="grid gap-5 md:grid-cols-2">
                 {activeStep.fields.map((field) => (
@@ -246,17 +241,16 @@ export default function ClientIntakeForm() {
           />
 
           {submitState === "error" && (
-            <div className="mt-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700">{serverMessage}</div>
+            <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700">{serverMessage}</div>
           )}
 
-          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#eaeaea] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-edge pt-6 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={goBack}
               disabled={stepIndex === 0 || submitState === "submitting"}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#eaeaea] bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:border-black disabled:cursor-not-allowed disabled:opacity-40"
+              className={buttonClass("secondary")}
             >
-              <ArrowLeft className="h-4 w-4" />
               Back
             </button>
 
@@ -265,19 +259,18 @@ export default function ClientIntakeForm() {
                 type="button"
                 onClick={submitForm}
                 disabled={submitState === "submitting"}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-70"
+                className={buttonClass("primary")}
               >
-                {submitState === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {submitState === "submitting" ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
                 {submitState === "submitting" ? "Submitting..." : "Submit intake"}
               </button>
             ) : (
               <button
                 type="button"
                 onClick={goNext}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-900"
+                className={buttonClass("primary")}
               >
                 Continue
-                <ArrowRight className="h-4 w-4" />
               </button>
             )}
           </div>
@@ -300,35 +293,39 @@ function FieldControl({
 }) {
   const fieldId = `intake-${field.name}`;
   const baseClass =
-    "mt-2 w-full rounded-md border bg-white px-4 py-3 text-sm text-black transition-colors placeholder:text-gray-400 focus:border-black focus:outline-none";
-  const borderClass = error ? "border-red-300" : "border-[#dcdcdc]";
+    "mt-2 w-full rounded-lg border-2 bg-black px-4 py-3 text-base text-bone transition-colors placeholder:text-ash focus:border-orange";
+  const borderClass = error ? "border-red-300" : "border-edge";
   const wide = field.type === "textarea" || field.type === "checkbox-group" || field.type === "checkbox";
 
   return (
     <div className={wide ? "md:col-span-2" : undefined}>
       {field.type === "checkbox" ? (
-        <label htmlFor={fieldId} className={`flex items-start gap-3 rounded-md border p-4 ${error ? "border-red-300 bg-red-50" : "border-[#eaeaea] bg-[#fafafa]"}`}>
+        <label htmlFor={fieldId} className={`flex items-start gap-3 rounded-lg border p-4 ${error ? "border-red-300 bg-red-50" : "border-edge bg-coal"}`}>
           <input
             id={fieldId}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${fieldId}-error` : undefined}
             type="checkbox"
             checked={value === true}
             onChange={(event) => onChange(event.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-black focus:ring-black"
+            className="mt-1 h-5 w-5 flex-shrink-0 rounded accent-orange border-gray-300 text-bone focus:ring-orange"
           />
-          <span className="text-sm font-medium leading-6 text-black">
+          <span className="text-base font-bold leading-6 text-bone">
             {field.label}
-            {field.required && <span className="text-red-600"> *</span>}
+            {field.required && <span className="text-orange"> *</span>}
           </span>
         </label>
       ) : (
         <>
-          <label htmlFor={fieldId} className="text-sm font-semibold text-black">
+          <label htmlFor={fieldId} className="text-base font-extrabold text-bone">
             {field.label}
-            {field.required && <span className="text-red-600"> *</span>}
+            {field.required && <span className="text-orange"> *</span>}
           </label>
           {field.type === "textarea" && (
             <textarea
               id={fieldId}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${fieldId}-error` : undefined}
               value={(value as string) || ""}
               onChange={(event) => onChange(event.target.value)}
               placeholder={field.placeholder}
@@ -339,6 +336,8 @@ function FieldControl({
           {field.type === "select" && (
             <select
               id={fieldId}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${fieldId}-error` : undefined}
               value={(value as string) || ""}
               onChange={(event) => onChange(event.target.value)}
               className={`${baseClass} ${borderClass}`}
@@ -352,11 +351,11 @@ function FieldControl({
             </select>
           )}
           {field.type === "checkbox-group" && (
-            <div className={`mt-2 grid gap-2 rounded-md border p-3 sm:grid-cols-2 ${error ? "border-red-300 bg-red-50" : "border-[#eaeaea] bg-[#fafafa]"}`}>
+            <div className={`mt-2 grid gap-2 rounded-lg border p-3 sm:grid-cols-2 ${error ? "border-red-300 bg-red-50" : "border-edge bg-coal"}`}>
               {field.options?.map((option) => {
                 const selected = Array.isArray(value) && value.includes(option);
                 return (
-                  <label key={option} className="flex items-center gap-3 rounded-md bg-white px-3 py-2 text-sm font-medium text-black">
+                  <label key={option} className="flex items-center gap-3 rounded-lg bg-black px-3 py-2 text-base font-bold text-bone">
                     <input
                       type="checkbox"
                       checked={selected}
@@ -364,7 +363,7 @@ function FieldControl({
                         const current = Array.isArray(value) ? value : [];
                         onChange(event.target.checked ? [...current, option] : current.filter((item) => item !== option));
                       }}
-                      className="h-4 w-4 rounded border-gray-300 text-black focus:ring-black"
+                      className="h-5 w-5 flex-shrink-0 rounded accent-orange border-gray-300 text-bone focus:ring-orange"
                     />
                     {option}
                   </label>
@@ -375,6 +374,8 @@ function FieldControl({
           {!["textarea", "select", "checkbox-group"].includes(field.type) && (
             <input
               id={fieldId}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${fieldId}-error` : undefined}
               type={field.type === "date" ? "text" : field.type}
               inputMode={field.type === "date" ? "numeric" : undefined}
               value={(value as string) || ""}
@@ -385,8 +386,8 @@ function FieldControl({
           )}
         </>
       )}
-      {field.helpText && <p className="mt-2 text-xs leading-5 text-gray-500">{field.helpText}</p>}
-      {error && <p className="mt-2 text-xs font-medium text-red-600">{error}</p>}
+      {field.helpText && <p className="mt-2 text-[0.95rem] leading-normal text-ash">{field.helpText}</p>}
+      {error && <p id={`${fieldId}-error`} className="mt-2 font-bold text-[#ff8a73]">{error}</p>}
     </div>
   );
 }
@@ -394,30 +395,29 @@ function FieldControl({
 function ReviewStep({ payload, onEdit }: { payload: IntakePayload; onEdit: (stepIndex: number) => void }) {
   return (
     <div>
-      <div className="mb-8 border-b border-[#eaeaea] pb-6">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Final review</p>
-        <h2 className="mb-3 text-2xl font-bold text-black sm:text-3xl" style={{ letterSpacing: "-0.03em" }}>
+      <div className="mb-8 border-b border-edge pb-6">
+        <h2 className="mb-3 head">
           Review & submit
         </h2>
-        <p className="max-w-[680px] text-base leading-7 text-gray-600">
+        <p className="max-w-[680px] text-base leading-7 text-ash">
           Check the details below before sending them to MouseTech. You can jump back to any section if something needs a quick edit.
         </p>
       </div>
 
       <div className="space-y-6">
         {intakeSteps.map((step, index) => (
-          <section key={step.id} className="rounded-lg border border-[#eaeaea]">
-            <div className="flex items-center justify-between gap-4 border-b border-[#eaeaea] px-4 py-3">
-              <h3 className="text-base font-semibold text-black">{step.title}</h3>
-              <button type="button" onClick={() => onEdit(index)} className="rounded-md border border-[#eaeaea] px-3 py-1.5 text-xs font-semibold text-black transition-colors hover:border-black">
+          <section key={step.id} className="rounded-lg border border-edge">
+            <div className="flex items-center justify-between gap-4 border-b border-edge px-4 py-3">
+              <h3 className="text-base font-semibold text-bone">{step.title}</h3>
+              <button type="button" onClick={() => onEdit(index)} className="rounded-lg border border-edge px-4 py-1.5 text-base font-bold text-orange transition-colors hover:border-orange">
                 Edit
               </button>
             </div>
             <dl className="grid gap-0 md:grid-cols-2">
               {step.fields.map((field) => (
-                <div key={field.name} className="border-b border-[#f0f0f0] px-4 py-3 last:border-b-0 md:last:border-b md:[&:nth-last-child(-n+2)]:border-b-0">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">{field.label}</dt>
-                  <dd className="mt-1 whitespace-pre-wrap text-sm leading-6 text-black">{valueToPreview(payload[field.name])}</dd>
+                <div key={field.name} className="border-b border-edge px-4 py-3 last:border-b-0 md:last:border-b md:[&:nth-last-child(-n+2)]:border-b-0">
+                  <dt className="font-extrabold text-bone">{field.label}</dt>
+                  <dd className="mt-1 whitespace-pre-wrap text-ash [overflow-wrap:anywhere]">{valueToPreview(payload[field.name])}</dd>
                 </div>
               ))}
             </dl>

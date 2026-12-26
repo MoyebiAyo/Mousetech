@@ -20,7 +20,7 @@ function makeLocation(city: string): Location {
     slug: slugifyCity(city),
     city,
     region: "Nigeria",
-    heroTitle: `Web Development in ${city}`,
+    heroTitle: `Web development in ${city}`,
     heroSubtitle: `High-performance websites, landing pages, and custom software built for ${city} businesses — fast, secure, SEO-ready, and designed to convert.`,
     keywords: [
       `web development ${city}`,

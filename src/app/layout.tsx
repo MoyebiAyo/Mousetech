@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
+import Motion from "@/components/Motion";
+import Footer from "@/components/Footer";
+import NavBar from "@/components/Navbar";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const archivo = localFont({
+  src: "../fonts/Archivo-Variable.woff2",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-dm-sans",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
-
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const siteUrl =
-  configuredSiteUrl && /^https?:\/\//i.test(configuredSiteUrl)
-    ? configuredSiteUrl.replace(/\/$/, "")
-    : "https://mousetech.app";
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const googleVerificationCode =
@@ -204,7 +204,7 @@ export const metadata: Metadata = {
     siteName: "MouseTech",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "MouseTech - Software Solutions Company in Nigeria",
@@ -216,7 +216,7 @@ export const metadata: Metadata = {
     title: "MouseTech — Software Solutions Company in Nigeria",
     description:
       "Leading software solutions company in Nigeria. Professional websites, mobile apps, and custom software.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
   alternates: {
     canonical: "/",
@@ -234,7 +234,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang="en" className={archivo.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -261,7 +261,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         {gaMeasurementId && (
           <>
             <Script
@@ -278,7 +278,16 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-orange focus:px-5 focus:py-3 focus:font-bold focus:text-black"
+        >
+          Skip to content
+        </a>
+        <NavBar />
+        <main id="main">{children}</main>
+        <Footer />
+        <Motion />
       </body>
     </html>
   );

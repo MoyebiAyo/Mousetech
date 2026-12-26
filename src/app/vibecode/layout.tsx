@@ -1,11 +1,4 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
-
-const vibeDisplay = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-vibe-display",
-  display: "swap",
-});
 
 const title = "Vibecode Like a Pro Dev — Live Masterclass";
 const description =
@@ -50,16 +43,5 @@ export default function VibecodeLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <div
-      className={vibeDisplay.variable}
-      style={{
-        backgroundColor: "#080808",
-        color: "#fafafa",
-        minHeight: "100vh",
-      }}
-    >
-      {children}
-    </div>
-  );
+  return children;
 }

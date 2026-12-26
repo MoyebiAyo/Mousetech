@@ -1,12 +1,10 @@
-import Script from "next/script";
 import VibecodeLanding from "@/components/VibecodeLanding";
+import JsonLd from "@/components/ui/JsonLd";
 import { vibecodePricing, vibecodeSchedule } from "@/data/vibecode";
+import { siteUrl } from "@/lib/site";
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const siteUrl =
-  configuredSiteUrl && /^https?:\/\//i.test(configuredSiteUrl)
-    ? configuredSiteUrl.replace(/\/$/, "")
-    : "https://mousetech.app";
+// Re-render hourly so registration opens and closes with the dates in data/vibecode.ts.
+export const revalidate = 3600;
 
 const eventSchema = {
   "@context": "https://schema.org",
@@ -56,11 +54,7 @@ const eventSchema = {
 export default function VibecodePage() {
   return (
     <>
-      <Script
-        id="vibecode-event-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
-      />
+      <JsonLd data={eventSchema} />
       <VibecodeLanding />
     </>
   );
