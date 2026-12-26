@@ -51,7 +51,7 @@ export default function Footer() {
               <a href={PHONE_HREF} className="block w-fit font-bold text-bone hover:underline">
                 {PHONE_LABEL}
               </a>
-              <p>Lagos, Nigeria, and remote nationwide</p>
+              <p>Abuja, Nigeria, and remote nationwide</p>
             </address>
           </div>
 

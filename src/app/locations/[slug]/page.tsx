@@ -50,7 +50,8 @@ export default function LocationPage({ params }: LocationPageProps) {
     address: {
       "@type": "PostalAddress",
       addressCountry: "NG",
-      addressRegion: "Lagos",
+      addressLocality: "Abuja",
+    addressRegion: "FCT",
     },
     areaServed: [
       { "@type": "City", name: location.city },

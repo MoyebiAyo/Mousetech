@@ -86,12 +86,13 @@ const professionalServiceSchema = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "NG",
-    addressRegion: "Lagos",
+    addressLocality: "Abuja",
+    addressRegion: "FCT",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: "6.5244",
-    longitude: "3.3792",
+    latitude: "9.0765",
+    longitude: "7.3986",
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -112,7 +113,8 @@ const localBusinessSchema = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "NG",
-    addressRegion: "Lagos",
+    addressLocality: "Abuja",
+    addressRegion: "FCT",
   },
   areaServed: [
     { "@type": "Country", name: "Nigeria" },
@@ -162,7 +164,7 @@ export const metadata: Metadata = {
     "web development Nigeria",
     "mobile app development",
     "custom software development",
-    "software solutions Lagos",
+    "software solutions Abuja",
     "website design Nigeria",
     "app developers Nigeria",
     "software company Africa",

@@ -44,7 +44,91 @@ export const caseStudies: CaseStudy[] = [
       { label: "Experience", value: "Mobile-first" },
       { label: "Stack", value: "Next.js" },
     ],
-    href: "https://theeventpass.com",
+    href: "https://www.theeventpass.com",
+  },
+  {
+    slug: "jpcollins",
+    cover: "/work/jpcollins.webp",
+    title: "JPCollins",
+    clientType: "Non-profit organisation",
+    industry: "Education / Financial literacy",
+    summary:
+      "A website for a financial literacy organisation teaching teenagers, young professionals and women entrepreneurs across Nigeria.",
+    problem:
+      "JPCollins needed one place to explain its programmes, show its work in schools and take registrations.",
+    solution:
+      "We built a fast multi-page site covering programmes, testimonials, the team, certificates and climate credit awareness, with photo and video from the field and registration one tap away on every page.",
+    results: [
+      "Every programme explained in one place",
+      "School visits shown in photos and video",
+      "Registration button on every page",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Resend", "Vercel"],
+    scope: ["Website design", "Front-end development", "Contact and registration forms"],
+    href: "https://www.jpcolins.com",
+  },
+  {
+    slug: "philsan-construct",
+    cover: "/work/philsan-construct.webp",
+    title: "Philsan Construct",
+    clientType: "Building materials supplier",
+    industry: "Construction / Procurement",
+    summary:
+      "A procurement website where builders browse materials, send a bill of quantities and order on WhatsApp.",
+    problem:
+      "Contractors were calling several suppliers to price one job. Philsan Construct needed a single place to show materials and take requests.",
+    solution:
+      "We built a product catalogue with quote requests, bill of quantities enquiries, hire and partner pages, a blog, and an admin area where the team manages products and images.",
+    results: [
+      "Materials listed with prices and quote requests",
+      "WhatsApp enquiry from every page",
+      "Products and images updated by the team, without a developer",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    scope: ["Website design", "Product catalogue", "Admin area", "Blog"],
+    href: "https://www.philsanconstruct.com",
+  },
+  {
+    slug: "zahthic",
+    cover: "/work/zahthic.webp",
+    title: "Zahthic Healthcare",
+    clientType: "Healthcare organisation",
+    industry: "Healthcare / Rehabilitation",
+    summary:
+      "A website for a rehabilitation-led healthcare organisation, covering its services, community programmes and consultation bookings.",
+    problem:
+      "Zahthic works across clinics, workplaces and communities, and needed a site that makes each service easy to find and a consultation easy to request.",
+    solution:
+      "We organised the services into three divisions with a page for each, then added a home for the SPACE school programme, a blog, a chat assistant and a dark mode.",
+    results: [
+      "Three service divisions, each easy to browse",
+      "Consultation request from every page",
+      "Testimonials managed from an admin dashboard",
+    ],
+    stack: [],
+    scope: ["Website design", "Service pages", "Blog", "Chat assistant"],
+    href: "https://www.zahthic.com",
+  },
+  {
+    slug: "walts-foundation",
+    cover: "/work/walts-foundation.webp",
+    title: "Walts Foundation",
+    clientType: "Non-profit organisation",
+    industry: "Charity / Community development",
+    summary:
+      "A website for a registered Nigerian charity supporting girls, widows and orphans in rural communities.",
+    problem:
+      "Partners and donors want proof before they give. The foundation needed to show its registrations and its work in the field clearly.",
+    solution:
+      "We built a site around evidence: field photos and film, an outreach log, registration details and certificates, and clear routes to partner or support a programme.",
+    results: [
+      "Registration and certificates open for anyone to check",
+      "Outreach log and gallery from the field",
+      "Content the team can update from an admin dashboard",
+    ],
+    stack: ["HTML", "Tailwind CSS", "Decap CMS", "Vercel"],
+    scope: ["Website design", "Front-end development", "Content management"],
+    href: "https://www.waltscharityef.com",
   },
   {
     slug: "mouse-steam-club",

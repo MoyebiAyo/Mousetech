@@ -9,7 +9,7 @@ const faqCategories = [
     category: "General",
     faqs: [
       { q: "What is MouseTech?", a: "MouseTech is a software solutions company based in Nigeria. We specialize in web development, mobile app development, custom software solutions, and UI/UX design for businesses, organizations, and individuals." },
-      { q: "Where are you located?", a: "We're based in Lagos, Nigeria, but we serve clients across Nigeria and internationally. All our services can be delivered remotely." },
+      { q: "Where are you located?", a: "We're based in Abuja, Nigeria, but we serve clients across Nigeria and internationally. All our services can be delivered remotely." },
       { q: "What industries do you work with?", a: "We work with businesses of all sizes across various industries including retail, healthcare, education, finance, entertainment, and more." },
       { q: "Do you offer free consultations?", a: "Yes! We offer free initial consultations to understand your project requirements and provide recommendations." },
     ],

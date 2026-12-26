@@ -47,7 +47,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     url: siteUrl,
     image: `${siteUrl}/mouse-tech-logo.png`,
     telephone: "+234-807-893-3943",
-    address: { "@type": "PostalAddress", addressCountry: "NG", addressRegion: "Lagos" },
+    address: { "@type": "PostalAddress", addressCountry: "NG", addressLocality: "Abuja", addressRegion: "FCT" },
   };
 
   const caseStudySchema = {
@@ -87,7 +87,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     { label: "Industry", value: cs.industry },
     { label: "Client", value: cs.clientType },
     ...(cs.timeline ? [{ label: "Timeline", value: cs.timeline }] : []),
-    { label: "Built with", value: cs.stack.join(", ") },
+    ...(cs.stack.length ? [{ label: "Built with", value: cs.stack.join(", ") }] : []),
     ...(cs.metrics ?? []),
   ];
 

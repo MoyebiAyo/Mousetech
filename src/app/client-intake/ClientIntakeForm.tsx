@@ -28,6 +28,11 @@ function valueToPreview(value: string | string[] | boolean | undefined) {
   return value || "Not provided";
 }
 
+/** Back to the start of the form, not the page banner. */
+function scrollToForm() {
+  document.getElementById("intake-form")?.scrollIntoView({ behavior: "smooth" });
+}
+
 export default function ClientIntakeForm() {
   const [stepIndex, setStepIndex] = useState(0);
   const [payload, setPayload] = useState<IntakePayload>(initialPayload);
@@ -75,12 +80,12 @@ export default function ClientIntakeForm() {
   function goNext() {
     if (!validateCurrentStep()) return;
     setStepIndex((current) => Math.min(current + 1, intakeSteps.length));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToForm();
   }
 
   function goBack() {
     setStepIndex((current) => Math.max(current - 1, 0));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToForm();
   }
 
   async function submitForm() {
@@ -114,7 +119,7 @@ export default function ClientIntakeForm() {
 
       setSubmitState("success");
       setServerMessage(data.message || "Your intake form has been submitted.");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToForm();
     } catch {
       setSubmitState("error");
       setServerMessage("Network error. Please check your connection and try again.");
@@ -167,7 +172,10 @@ export default function ClientIntakeForm() {
                   <button
                     key={step.id}
                     type="button"
-                    onClick={() => setStepIndex(index)}
+                    onClick={() => {
+                      setStepIndex(index);
+                      scrollToForm();
+                    }}
                     className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
                       active ? "bg-orange text-black" : "text-bone hover:bg-coal"
                     }`}

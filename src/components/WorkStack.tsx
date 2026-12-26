@@ -3,19 +3,20 @@ import ButtonLink from "@/components/ui/Button";
 import WorkImage from "@/components/ui/WorkImage";
 import { caseStudies } from "@/data/caseStudies";
 
-/** Sheet colours come from each project's own site. */
+/** Projects on the home page, with sheet colours from their own sites. The rest are on /portfolio. */
 const sheets: Record<string, string> = {
   eventpass: "bg-[#c8f560] text-black",
+  jpcollins: "bg-[#10283a] text-bone",
+  "philsan-construct": "bg-[#ffcd2e] text-black",
+  zahthic: "bg-[#eef4dc] text-[#0d211c]",
+  "walts-foundation": "bg-[#e29b3d] text-[#16241f]",
   "mouse-steam-club": "bg-teal text-bone",
-  "ayodele-portfolio": "bg-[#f7cfe0] text-[#1c0b2b]",
-  "dorcas-ayomide-portfolio": "bg-[#a94f2d] text-[#fbf7f0]",
-  "praise-okwuchi-portfolio": "bg-bone text-black",
 };
 
 const shortNames: Record<string, string> = {
-  "ayodele-portfolio": "Ayodele",
-  "dorcas-ayomide-portfolio": "Dorcas Ayomide",
-  "praise-okwuchi-portfolio": "Praise Okwuchi",
+  "philsan-construct": "Philsan",
+  zahthic: "Zahthic",
+  "walts-foundation": "Walts",
 };
 
 export default function WorkStack() {
@@ -31,7 +32,7 @@ export default function WorkStack() {
       </div>
 
       <div data-stack className="px-3 sm:px-5">
-        {caseStudies.map((study) => (
+        {caseStudies.filter((study) => sheets[study.slug]).map((study) => (
           <article key={study.slug} className="mb-4 lg:sticky lg:top-[92px] lg:mb-[14svh] lg:h-[calc(100svh-112px)] lg:min-h-[540px]">
             <div className={`relative grid h-full overflow-hidden rounded-[28px] p-6 sm:p-9 lg:grid-cols-[1fr_1.35fr] lg:gap-10 lg:p-12 ${sheets[study.slug]}`}>
               <div className="flex flex-col justify-between gap-8">
