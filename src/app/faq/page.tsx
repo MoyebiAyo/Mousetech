@@ -18,7 +18,7 @@ const faqCategories = [
     category: "Services and pricing",
     faqs: [
       { q: "How much does a website cost?", a: "Website costs vary based on complexity. Starter websites start at ₦150,000, growth websites at ₦400,000, and advanced e-commerce builds at ₦700,000+. Contact us for a detailed quote." },
-      { q: "How long does it take to build a website?", a: "A simple website takes 2-4 weeks, while complex projects can take 2-3 months. We'll provide a timeline during consultation." },
+      { q: "How long does it take to build a website?", a: "A website takes 3–7 days to build. We'll confirm the exact date during your consultation." },
       { q: "Do you offer payment plans?", a: "Yes, we offer flexible payment plans. Typically, we require 50% upfront and 50% upon completion, but we can customize this based on your needs." },
       { q: "What technologies do you use?", a: "We use modern technologies like Next.js, React, React Native, Flutter, Node.js, and various cloud platforms depending on project requirements." },
       { q: "Can you redesign my existing website?", a: "Absolutely! We can redesign and modernize your existing website while preserving your content and improving performance." },

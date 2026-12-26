@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "How long does it take to build a website?",
-    a: "Typical timelines range from 3–5 business days for a small landing site to 2–6 weeks for larger websites. We agree on timeline upfront before we start.",
+    a: "A website takes 3–7 days to build. We agree on the exact date before we start.",
   },
   {
     q: "Do you handle SEO?",

@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "A simple store can launch in 3–6 weeks depending on product count and integrations. We’ll confirm timeline after a quick scoping chat.",
+    a: "An online store takes 3–7 days to build. We’ll confirm the exact date after a quick chat about your products and integrations.",
   },
 ];
 

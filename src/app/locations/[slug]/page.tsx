@@ -104,7 +104,7 @@ export default function LocationPage({ params }: LocationPageProps) {
     },
     {
       q: "How long does it take to build?",
-      a: "Small sites can ship in days, while larger websites and e-commerce projects usually take a few weeks. We confirm timeline before starting.",
+      a: "A website takes 3–7 days to build. We confirm the exact date before starting.",
     },
     {
       q: "Do you help with SEO and Google Maps?",

@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "How long does it take to build?",
-    a: "Starter sites typically take 7–14 days. Growth plans take 2–4 weeks. Enterprise timelines vary with complexity, and we provide a detailed schedule upfront.",
+    a: "Starter and Growth websites take 3–7 days. Enterprise timelines vary with complexity, and we provide a detailed schedule upfront.",
   },
   {
     q: "Do you offer payment plans?",

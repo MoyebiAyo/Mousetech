@@ -95,7 +95,7 @@ export const promo = {
     "Fast loading and image optimisation",
     "Launch-ready on your hosting (or we guide setup)",
     "3 rounds of revisions",
-    "Delivery in 3–5 business days after we receive your content",
+    "Delivery in 3–7 days after we receive your content",
   ],
   excludes: "E-commerce, complex dashboards and custom web apps are quoted separately.",
   message:

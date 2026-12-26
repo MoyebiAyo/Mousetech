@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "How fast will my project be completed?",
-    a: "Most websites launch within 7–14 business days from the discovery call. Mobile apps and custom software may take 3–8 weeks depending on complexity. We give you a clear timeline before starting.",
+    a: "Most websites launch within 3–7 days of the discovery call. Mobile apps and custom software may take 3–8 weeks depending on complexity. We give you a clear timeline before starting.",
   },
   {
     q: "Can I cancel anytime?",
